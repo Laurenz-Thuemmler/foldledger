@@ -56,11 +56,11 @@ class CLIContractTests(unittest.TestCase):
         first = self.directory / "first.html"
         second = self.directory / "second.html"
         paths = [HERE / "examples" / name for name in ("rows.csv", "folds.csv", "memberships_candidate.csv")]
-        original = [path.read_text().splitlines() for path in paths]
+        original = [path.read_text(encoding="utf-8").splitlines() for path in paths]
         run_a = self.run_cli("--html", first, seed="1", paths=paths)
         permuted = [[records[0], *records[:0:-1]] for records in original]
         self.write(*permuted, separator="\r\n", encoding="utf-8-sig")
-        modified = self.paths[1].read_text().replace(FIT, "2025-04-01T11:00:00+02:00")
+        modified = self.paths[1].read_text(encoding="utf-8").replace(FIT, "2025-04-01T11:00:00+02:00")
         self.paths[1].write_bytes(modified.rstrip("\n").encode())
         run_b = self.run_cli("--html", second, seed="712")
         self.assertEqual((run_a.returncode, run_b.returncode), (1, 1))
@@ -167,7 +167,7 @@ class CLIContractTests(unittest.TestCase):
         checks = report["folds"][0]["checks"]
         self.assertEqual(checks["group_overlap"]["witnesses"][0]["train_row_id"], row_id)
         self.assertIsNone(checks["train_label_unavailable"]["witnesses"][0]["observed_at"])
-        markup = html_path.read_text()
+        markup = html_path.read_text(encoding="utf-8")
         for unescaped in ("<img", "<script", "garage<&"):
             self.assertNotIn(unescaped, markup)
         self.assertIn("&lt;img src=&quot;bad&quot;&gt;,é", markup)
