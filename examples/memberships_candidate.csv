@@ -1,0 +1,15 @@
+fold_id,role,row_id
+april,train,claim-101
+april,train,claim-102
+april,train,claim-103
+april,train,claim-104
+april,train,claim-105
+april,test,claim-201
+april,test,claim-202
+april,test,claim-203
+may,train,claim-101
+may,train,claim-102
+may,train,claim-201-asof
+may,train,claim-202
+may,test,claim-301
+may,test,claim-302
